@@ -12,7 +12,7 @@ import { toast } from "sonner";
 import type { Project } from "@/content/projects";
 import type { WorkClient } from "@/content/site";
 import { Poster } from "@/components/Poster";
-import { UI, clientOf, coverSources, filmOf, kindOf } from "@/lib/work";
+import { UI, clientOf, coverSources, creditOf, filmOf, kindOf } from "@/lib/work";
 import { usePlayer } from "@/lib/player";
 import { ScrubFrame } from "@/components/work/ScrubFrame";
 import { BLURRED, BlurredFilm, STAGE } from "@/components/work/BlurredFilm";
@@ -784,6 +784,23 @@ function ToFilm({
 /* ---------- video cards ---------- */
 
 /*
+  What a film is based on, under its title on a card: "Based on schemes of" and the client's name
+  (lib/work.ts `creditOf`), on two lines at most; the studio's own films, the studio's name.
+*/
+function Credit({ project, small }: { project: Project; small?: boolean }) {
+  const c = creditOf(project);
+  return (
+    <p
+      className={cn("mt-1 line-clamp-2 leading-[1.4]", small ? "text-[12px]" : "text-[13px]")}
+      style={{ color: MUTED }}
+    >
+      {c.lead && <>{c.lead} </>}
+      <span className="font-medium text-foreground/80">{c.name}</span>
+    </p>
+  );
+}
+
+/*
   A film, as a YouTube video card: its picture, then the client's avatar, the
   title (two lines at most), the client, and what kind of film and its year.
   `bleed`: on phones the picture runs edge to edge (as in YouTube's app).
@@ -825,9 +842,7 @@ export function VideoCard({
               {project.title}
             </ToFilm>
           </h3>
-          <p className="tracked mt-1.5 truncate text-[10px] leading-[1.6]" style={{ color: MUTED }}>
-            {project.client ?? "Insight Lab"}
-          </p>
+          <Credit project={project} />
           <p className="truncate text-[13px] leading-[1.5]" style={{ color: MUTED }}>
             {[kindOf(project), project.year].filter(Boolean).join(" · ")}
           </p>
@@ -884,9 +899,7 @@ export function LockedCard({ project, sizes }: { project: Project; sizes: string
           <h3 className="line-clamp-2 text-[16px] font-medium leading-[1.3] tracking-tight">
             {project.title}
           </h3>
-          <p className="tracked mt-1.5 truncate text-[10px] leading-[1.6]" style={{ color: MUTED }}>
-            {project.client ?? "Insight Lab"}
-          </p>
+          <Credit project={project} />
           <p className="truncate text-[13px] leading-[1.5]" style={{ color: MUTED }}>
             {[kindOf(project), project.year].filter(Boolean).join(" · ")}
           </p>
@@ -920,9 +933,7 @@ export function CompactCard({
             {project.title}
           </ToFilm>
         </h3>
-        <p className="tracked mt-1.5 truncate text-[9.5px] leading-[1.6]" style={{ color: MUTED }}>
-          {project.client ?? "Insight Lab"}
-        </p>
+        <Credit project={project} small />
         <p className="truncate text-[12px] leading-[1.5]" style={{ color: MUTED }}>
           {[kindOf(project), project.year].filter(Boolean).join(" · ")}
         </p>

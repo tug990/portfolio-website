@@ -88,24 +88,93 @@ const chapters = (question: string, gettingIn: string | null, makingIt: string) 
   ].filter((c): c is { heading: string; text: string[] } => c !== null);
 
 /*
-  The films, in the order the Work page shows them: first Banarasi Saree,
-  Mirzapur Carpet, Pandum Cafe, Mallakhamb, Khushbu Nag and Om Prakash Sahu,
-  then the rest. Nutrition Garden was written from the film itself, as it has
-  no write-up yet (Better World Foundation's, with the Khunti district
-  administration, as its closing card says); most come from "All Project Page
-  Details (12 Films)"; Banarasi Shehnai and Maa Subhadra from the films
-  themselves (their subtitles and on-screen names). Last come three from 2023,
-  written from their pictures: NABARD's Raushni Ki Raah Par, SIDHKOFED's
-  Namkum LAMPS and the Jharkhand government's The Ashrita Purti Story. More
-  are made but not yet released by the client: `UPCOMING`, below. Each plays from its YouTube
-  link (`youtube`), with its thumbnail (`image`). Still to come for all of
-  them, so not shown yet: the real release year (2026 is a placeholder),
-  stills (the frames to take are noted by each), credits, and for most, how we
-  got in. Their clients: Rising of Bastar, the Chhattisgarh government; Karanj
-  Oil, MLINDA; Maa Subhadra, the Odisha government; the rest, the central
-  government.
+  The films, in the order the Work page shows them: first Lucknow: Swachh
+  Bharat Mission and Vishwakarma: The Creators (released by the client in
+  November 2026, written from the films themselves, their subtitles and
+  on-screen names), then Banarasi Saree, Mirzapur Carpet, Pandum Cafe,
+  Mallakhamb, Khushbu Nag and Om Prakash Sahu, then the rest, ending with Maa
+  Subhadra, Karanj Oil, The Ashrita Purti Story, Nutrition Garden, Namkum
+  LAMPS and Raushni Ki Raah Par. Nutrition Garden was written from the film
+  itself, as it has no write-up yet (Better World Foundation's, with the Khunti
+  district administration, as its closing card says); most come from "All
+  Project Page Details (12 Films)"; Banarasi Shehnai and Maa Subhadra from the
+  films themselves (their subtitles and on-screen names); and three from 2023,
+  their year their YouTube release, from their pictures and on-screen words:
+  NABARD's Raushni Ki Raah Par, SIDHKOFED's Namkum LAMPS and the Jharkhand
+  government's The Ashrita Purti Story. More are made but not yet released by
+  the client: `UPCOMING`, below. Each plays from its YouTube link (`youtube`),
+  with its thumbnail (`image`). Still to come for all of them, so not shown
+  yet: the real release year (2026 is a placeholder), stills (the frames to
+  take are noted by each), credits, and for most, how we got in. Their
+  clients: Rising of Bastar, the Chhattisgarh government; Karanj Oil, MLINDA;
+  Maa Subhadra, the Odisha government; the rest, the central government.
 */
 export const PROJECTS: Project[] = [
+  {
+    slug: "lucknow-swachh-bharat",
+    title: "Lucknow: Swachh Bharat Mission",
+    summary:
+      "How Lucknow cleared its mountains of garbage and climbed from 44th in the Swachh Survekshan to among the three cleanest cities in India.",
+    year: 2026,
+    tags: ["Impact film"],
+    client: "Central Govt. of India",
+    duration: "9:39",
+    place: "Lucknow, Uttar Pradesh",
+    youtube: "https://youtu.be/WYbMtnKktUU",
+    image: "/work/lucknow-swachh-bharat.webp",
+    themes: themes(
+      "Urban Sanitation",
+      "Waste Management",
+      "Public Participation",
+      "Infrastructure",
+      "Cultural Heritage",
+    ),
+    body: [
+      "From the Swachh Bharat Mission's series The Stories of Transformation. Lucknow has always been known as a city of etiquette and culture, but the film admits that this identity had started to blur, with a dumping yard grown into a mountain. Then, in 2014, the Swachh Bharat Mission began. We follow Durgawati, a sanitation worker with Lucknow Nagar Nigam for ten years, and Swati Dwivedi, a ward in-charge in Zone 3, as waste is collected from every household, sorted into bottles, plastics, metal, glass and board, compacted at transfer stations and taken to the Shivri plant. Around 18.5 lakh metric tonnes of old waste are processed, a command centre and the 1533 helpline take complaints, and where garbage once stood 25 to 30 metres high there is now a park. The film ends on the city's climb from 44th in the Swachh Survekshan to among the three cleanest cities in the country.",
+    ],
+    story: chapters(
+      "What does it take to turn a city's mountains of garbage back into parks, and who does the work every morning?",
+      "The film follows the people who keep the city clean, from a sanitation worker and a ward in-charge to the engineers at the plants and the officials who run the mission.",
+      "Lucknow's monuments and streets open the film, the years of garbage turn to black and white, and colour returns with the sorting lines, the command centre and aerial views of the new park, with English subtitles over Hindi.",
+    ),
+    quote: {
+      text: "My work looks easy to people, but it is not.",
+      name: "Durgawati",
+      role: "sanitation worker, Lucknow Nagar Nigam",
+    },
+    // (confirm the client: the Swachh Bharat Mission's film, with Lucknow's Nagar Nigam)
+    // stills to take: the sweeper against the sky (2:00), the sorting line (3:50), the park from the air (8:30)
+  },
+  {
+    slug: "vishwakarma-the-creators",
+    title: "Vishwakarma: The Creators",
+    summary:
+      "The pink meenakari of Varanasi, a craft four hundred years old, and the artisans the PM Vishwakarma Yojana is helping to carry it on.",
+    year: 2026,
+    tags: ["Heritage film"],
+    client: "Central Govt. of India",
+    duration: "13:08",
+    place: "Varanasi, Uttar Pradesh",
+    youtube: "https://youtu.be/1GApJo0pNs4",
+    image: "/work/vishwakarma-the-creators.webp",
+    themes: themes(
+      "Heritage Crafts",
+      "Artisan Livelihoods",
+      "Next Generation",
+      "Cultural Heritage",
+    ),
+    body: [
+      "Some superheroes, the film begins, live among us. In Varanasi a craft four hundred years old is still alive: meenakari, enamel work, and its pink meenakari, an innovation of the city's own people, the pink drawn from gold oxide. Meenakari artists, among them Vaibhav Vishwakarma and Kunj Bihari Singh, show how a piece is made: the drawing designed first, silver sheets cut, the design worked onto the sheet, colours laid on in layers and fired, never in one go. There was a time, they say, when they wondered whether learning the craft had been a mistake. Then came the PM Vishwakarma Yojana, with training, a stipend and a stall at an international trade show, and the film ends on its words: when skill gets respect, the dream of a self-reliant India comes true.",
+    ],
+    story: chapters(
+      "What keeps a craft four hundred years old alive when its own makers start to doubt it?",
+      "The film spends its time with meenakari artists in their homes and workshops in Varanasi.",
+      "Varanasi's ghats lit at night and at sunrise, close shots of the torch, the brush and the colours, and the artists in their own words, with English subtitles over Hindi.",
+    ),
+    // (written from the film's English subtitles and on-screen names: add a quote)
+    // its thumbnail: a finished pink meenakari piece in the artisan's hands (7:52), turned round and cut above the subtitles;
+    // stills to take: the ghats at night (0:08), the torch on a pink flower (6:11), the colours laid on (6:25)
+  },
   {
     slug: "banarasi-saree",
     title: "Banarasi Saree: Threads of Timeless Tradition",
@@ -287,37 +356,8 @@ export const PROJECTS: Project[] = [
     ),
     quote: { text: "He stepped forward, drew a pistol, and aimed at me.", name: "From the film" },
     // (confirm the full title)
+    // its thumbnail: walking into the forest with the rifle across his shoulders (2:19), cut above the subtitle;
     // stills to take: the seated interview (1:12), the land and water from the air (3:30), the man in the white shirt (4:15)
-  },
-  {
-    slug: "nutrition-garden",
-    title: "Nutrition Garden",
-    summary:
-      "In Khunti, Jharkhand, families and anganwadi centres grow gardens of greens, vegetables and fruit, so that mothers and young children eat better.",
-    year: 2026,
-    tags: ["Case study film"],
-    client: "Better World Foundation",
-    duration: "4:43",
-    place: "Khunti, Jharkhand",
-    youtube: "https://youtu.be/ZGZk_bpPfrc",
-    image: "/work/nutrition-garden.webp",
-    themes: themes(
-      "Nutrition Security",
-      "Mother and Child Health",
-      "Kitchen Gardens",
-      "Women Empowerment",
-      "Sustainable Rural Growth",
-    ),
-    body: [
-      "Poshan baadi means nutrition garden. The film opens on the sun rising over water, then on young children and their mothers, at home and at the anganwadi. Then the work: ground dug and prepared, compost made, seeds sown, each crop named on screen as it goes in: spinach, bathua, amaranth, fenugreek, mint, mustard, tomato; carrot and radish in a round garden seen from above; gourds and beans along the fence; papaya and lemon trees. Water runs down the channels, women gather and cook the harvest, and the film ends at the anganwadi, where a child is fed. Its closing card reads: Fostering Nutrition Security of Khunti.",
-    ],
-    story: chapters(
-      "Can a patch of ground beside a home or an anganwadi put greens, vegetables and fruit on a child's plate every day?",
-      "The film carries the marks of the Khunti district administration and Better World Foundation, so it was made with their support.",
-      "Low shots from the soil as seeds are sown, each crop named on screen in Hindi beside a small drawing of it, the round garden from the air, and quiet scenes at the anganwadi and at home by a window.",
-    ),
-    // (written from the film's pictures: add a quote, and check the words, once there's a write-up)
-    // stills to take: the title over the sunrise (0:04), the greens named as they're sown (2:10), the round garden from the air (2:28)
   },
   {
     slug: "rising-of-bastar",
@@ -412,39 +452,6 @@ export const PROJECTS: Project[] = [
       role: "translated from the Hindi",
     },
     // stills to take: the hand in the soil (0:56), the memorial pillar (2:49), the mushroom shed (7:31)
-  },
-  {
-    slug: "karanj-oil-gumla",
-    title: "Karanj Oil, Gumla",
-    summary:
-      "More than 624 women in Gumla turned a forest seed into a producer company with a solar-powered centre.",
-    year: 2026,
-    tags: ["Case study film"],
-    client: "MLINDA Charitable Trust",
-    duration: "3:52",
-    place: "Gumla, Jharkhand",
-    youtube: "https://youtu.be/XzON6b9pbXk",
-    image: "/work/karanj-oil-gumla.webp",
-    themes: themes(
-      "Women Empowerment",
-      "Rural Enterprises",
-      "Climate Resilience",
-      "Income and Inclusivity",
-      "Sustainable Rural Growth",
-    ),
-    body: [
-      "The seeds of the karanj tree were once gathered and sold for very little. The film follows more than 624 women who organised as a producer company, learned to process the pods with a machine and now run a collection centre. Solar panels power the work, and on-screen figures state that the project prevented 13,687.3 kg of carbon emissions.",
-    ],
-    story: chapters(
-      "Can a forest seed that women already knew how to gather become a steady income when they own the process?",
-      "The film speaks with the women collectors, the people running the collection centre and a woman who explains the process.",
-      "Drone views of the solar site, close shots of seeds falling from the machine and subtitled interviews shot in the centre and in a living room.",
-    ),
-    quote: {
-      text: "Break open the pod and bring the Karanj seeds.",
-      name: "A woman describing the work",
-    },
-    // stills to take: the seed collector (0:23), the machine (1:32), the solar site from the air (2:42)
   },
   {
     slug: "dokra-art",
@@ -576,34 +583,96 @@ export const PROJECTS: Project[] = [
     quote: { text: "The money I received has helped me a lot.", name: "Prabhati Behra" },
     // stills to take: the chariots at the Rath Yatra (0:30), Kukumina Das with turmeric (1:25), painting an idol (5:30)
   },
-  // the last three, at the end of the Work page as asked: their year is their YouTube release
   {
-    slug: "pahariya-raushni-ki-raah",
-    title: "Raushni Ki Raah Par: Pahariya Janjati",
+    slug: "karanj-oil-gumla",
+    title: "Karanj Oil, Gumla",
     summary:
-      "NABARD's film from the hill villages of the Pahariya: their fields and poultry, a pond dug for water, and light in their homes.",
-    year: 2023,
-    tags: ["Impact film"],
-    client: "NABARD",
-    duration: "6:10",
-    youtube: "https://youtu.be/c84_t_Ux9jo",
-    image: "/work/pahariya-raushni-ki-raah.webp",
+      "More than 624 women in Gumla turned a forest seed into a producer company with a solar-powered centre.",
+    year: 2026,
+    tags: ["Case study film"],
+    client: "MLINDA Charitable Trust",
+    duration: "3:52",
+    place: "Gumla, Jharkhand",
+    youtube: "https://youtu.be/XzON6b9pbXk",
+    image: "/work/karanj-oil-gumla.webp",
     themes: themes(
-      "Tribal Development",
-      "Sustainable Rural Growth",
+      "Women Empowerment",
       "Rural Enterprises",
-      "Rural Electrification",
+      "Climate Resilience",
+      "Income and Inclusivity",
+      "Sustainable Rural Growth",
     ),
     body: [
-      "Raushni ki raah par means on the path of light. NABARD presents the film, which opens on hills and forest at sunrise and its title, Pahariya Janjati: the Pahariya, a tribe of the hills. In their villages it meets the people who speak in it: a woman at the door of her house, a board with NABARD's mark on the wall beside her; a young farmer in his field of vegetables and peas; a man sitting among his hens. From the air there's a pond dug in red earth; inside a dark home an old woman sits by a lit bulb, and outside another house a solar light stands on a pole. It ends on the hills and on Mahatma Gandhi's words: The future of India lies in its villages.",
+      "The seeds of the karanj tree were once gathered and sold for very little. The film follows more than 624 women who organised as a producer company, learned to process the pods with a machine and now run a collection centre. Solar panels power the work, and on-screen figures state that the project prevented 13,687.3 kg of carbon emissions.",
     ],
     story: chapters(
-      "What does the path to light look like for the Pahariya, in their villages in the hills?",
-      null,
-      "Hills at sunrise and the forest floor, the villages from the air, people speaking at their homes and in their fields, and Mahatma Gandhi's words to close.",
+      "Can a forest seed that women already knew how to gather become a steady income when they own the process?",
+      "The film speaks with the women collectors, the people running the collection centre and a woman who explains the process.",
+      "Drone views of the solar site, close shots of seeds falling from the machine and subtitled interviews shot in the centre and in a living room.",
     ),
-    // (written from the film's pictures, as its Hindi isn't subtitled: confirm where it was filmed, the people's names, and add a quote)
-    // its thumbnail: the man by the lit bulb (5:34); stills to take: the title over the hills (0:05), the farmer in his field (3:12), the pond from the air (5:10)
+    quote: {
+      text: "Break open the pod and bring the Karanj seeds.",
+      name: "A woman describing the work",
+    },
+    // stills to take: the seed collector (0:23), the machine (1:32), the solar site from the air (2:42)
+  },
+  {
+    slug: "ashrita-purti",
+    title: "The Ashrita Purti Story",
+    summary:
+      "Ashrita Purti has been an ASHA worker, a Sahiya, in her village in Khunti since 2006, visiting mothers and young children and getting malnourished children care.",
+    year: 2023,
+    tags: ["Case study film"],
+    client: "Jharkhand Govt.",
+    duration: "4:37",
+    place: "Khunti, Jharkhand",
+    youtube: "https://youtu.be/wB5jMm0SgvE",
+    image: "/work/ashrita-purti.webp",
+    themes: themes("Mother and Child Health", "Nutrition Security", "Women Empowerment"),
+    body: [
+      "Ashrita Purti is an Accredited Social Health Activist, an ASHA, known in Jharkhand as a Sahiya, and has been one since 2006; when she started, she says, her husband and mother-in-law didn't support her. Her village in Khunti has about 1,100 people. She surveys eligible couples, advises pregnant women to take their vaccinations, holds the village health, sanitation and nutrition days and the committee and mothers' meetings, and visits the homes of pregnant women and of children aged three to fifteen months. When she finds a severely malnourished child, she advises the mother to take the child to the malnutrition treatment centre. The film follows her to the Nutrition on Wheels van, the anganwadi and the hospital, where a baby is born. Its closing card: since 2021, through the Nutrition on Wheels (CMAM) programme, 1,149 malnourished children have recovered in Khunti and Dhanbad.",
+    ],
+    story: chapters(
+      "What does an ASHA worker's day hold, in a village in Khunti?",
+      null,
+      "Ashrita walking the lanes of her village, the village from the air with its population on screen, interviews at her door, the Nutrition on Wheels van and a newborn at the hospital, with English subtitles over Hindi.",
+    ),
+    quote: {
+      text: "All I yearn for is to see the happiness in the faces of others.",
+      name: "Ashrita Purti",
+      role: "ASHA worker (Sahiya), Khunti",
+    },
+    // its thumbnail: Ashrita lifting a baby under the tree (4:22); stills to take: Ashrita at her door (1:32), the Nutrition on Wheels van (1:51), the newborn (4:10)
+  },
+  {
+    slug: "nutrition-garden",
+    title: "Nutrition Garden",
+    summary:
+      "In Khunti, Jharkhand, families and anganwadi centres grow gardens of greens, vegetables and fruit, so that mothers and young children eat better.",
+    year: 2026,
+    tags: ["Case study film"],
+    client: "Better World Foundation",
+    duration: "4:43",
+    place: "Khunti, Jharkhand",
+    youtube: "https://youtu.be/ZGZk_bpPfrc",
+    image: "/work/nutrition-garden.webp",
+    themes: themes(
+      "Nutrition Security",
+      "Mother and Child Health",
+      "Kitchen Gardens",
+      "Women Empowerment",
+      "Sustainable Rural Growth",
+    ),
+    body: [
+      "Poshan baadi means nutrition garden. The film opens on the sun rising over water, then on young children and their mothers, at home and at the anganwadi. Then the work: ground dug and prepared, compost made, seeds sown, each crop named on screen as it goes in: spinach, bathua, amaranth, fenugreek, mint, mustard, tomato; carrot and radish in a round garden seen from above; gourds and beans along the fence; papaya and lemon trees. Water runs down the channels, women gather and cook the harvest, and the film ends at the anganwadi, where a child is fed. Its closing card reads: Fostering Nutrition Security of Khunti.",
+    ],
+    story: chapters(
+      "Can a patch of ground beside a home or an anganwadi put greens, vegetables and fruit on a child's plate every day?",
+      "The film carries the marks of the Khunti district administration and Better World Foundation, so it was made with their support.",
+      "Low shots from the soil as seeds are sown, each crop named on screen in Hindi beside a small drawing of it, the round garden from the air, and quiet scenes at the anganwadi and at home by a window.",
+    ),
+    // (written from the film's pictures: add a quote, and check the words, once there's a write-up)
+    // stills to take: the title over the sunrise (0:04), the greens named as they're sown (2:10), the round garden from the air (2:28)
   },
   {
     slug: "namkum-lamps",
@@ -635,32 +704,32 @@ export const PROJECTS: Project[] = [
     // its thumbnail: the woman with paddy seedlings (10:22); stills to take: the title over the hills (0:02), the society's building (3:01), the market (10:27)
   },
   {
-    slug: "ashrita-purti",
-    title: "The Ashrita Purti Story",
+    slug: "pahariya-raushni-ki-raah",
+    title: "Raushni Ki Raah Par: Pahariya Janjati",
     summary:
-      "Ashrita Purti has been an ASHA worker, a Sahiya, in her village in Khunti since 2006, visiting mothers and young children and getting malnourished children care.",
+      "NABARD's film from the hill villages of the Pahariya: their fields and poultry, a pond dug for water, and light in their homes.",
     year: 2023,
-    tags: ["Case study film"],
-    client: "Jharkhand Govt.",
-    duration: "4:37",
-    place: "Khunti, Jharkhand",
-    youtube: "https://youtu.be/wB5jMm0SgvE",
-    image: "/work/ashrita-purti.webp",
-    themes: themes("Mother and Child Health", "Nutrition Security", "Women Empowerment"),
+    tags: ["Impact film"],
+    client: "NABARD",
+    duration: "6:10",
+    youtube: "https://youtu.be/c84_t_Ux9jo",
+    image: "/work/pahariya-raushni-ki-raah.webp",
+    themes: themes(
+      "Tribal Development",
+      "Sustainable Rural Growth",
+      "Rural Enterprises",
+      "Rural Electrification",
+    ),
     body: [
-      "Ashrita Purti is an Accredited Social Health Activist, an ASHA, known in Jharkhand as a Sahiya, and has been one since 2006; when she started, she says, her husband and mother-in-law didn't support her. Her village in Khunti has about 1,100 people. She surveys eligible couples, advises pregnant women to take their vaccinations, holds the village health, sanitation and nutrition days and the committee and mothers' meetings, and visits the homes of pregnant women and of children aged three to fifteen months. When she finds a severely malnourished child, she advises the mother to take the child to the malnutrition treatment centre. The film follows her to the Nutrition on Wheels van, the anganwadi and the hospital, where a baby is born. Its closing card: since 2021, through the Nutrition on Wheels (CMAM) programme, 1,149 malnourished children have recovered in Khunti and Dhanbad.",
+      "Raushni ki raah par means on the path of light. NABARD presents the film, which opens on hills and forest at sunrise and its title, Pahariya Janjati: the Pahariya, a tribe of the hills. In their villages it meets the people who speak in it: a woman at the door of her house, a board with NABARD's mark on the wall beside her; a young farmer in his field of vegetables and peas; a man sitting among his hens. From the air there's a pond dug in red earth; inside a dark home an old woman sits by a lit bulb, and outside another house a solar light stands on a pole. It ends on the hills and on Mahatma Gandhi's words: The future of India lies in its villages.",
     ],
     story: chapters(
-      "What does an ASHA worker's day hold, in a village in Khunti?",
+      "What does the path to light look like for the Pahariya, in their villages in the hills?",
       null,
-      "Ashrita walking the lanes of her village, the village from the air with its population on screen, interviews at her door, the Nutrition on Wheels van and a newborn at the hospital, with English subtitles over Hindi.",
+      "Hills at sunrise and the forest floor, the villages from the air, people speaking at their homes and in their fields, and Mahatma Gandhi's words to close.",
     ),
-    quote: {
-      text: "All I yearn for is to see the happiness in the faces of others.",
-      name: "Ashrita Purti",
-      role: "ASHA worker (Sahiya), Khunti",
-    },
-    // its thumbnail: Ashrita lifting a baby under the tree (4:22); stills to take: Ashrita at her door (1:32), the Nutrition on Wheels van (1:51), the newborn (4:10)
+    // (written from the film's pictures, as its Hindi isn't subtitled: confirm where it was filmed, the people's names, and add a quote)
+    // its thumbnail: the man by the lit bulb (5:34); stills to take: the title over the hills (0:05), the farmer in his field (3:12), the pond from the air (5:10)
   },
 ];
 
@@ -703,58 +772,6 @@ export const UPCOMING: Project[] = [
     quote: { text: "Our ancestors even worked for the kings.", name: "Rameshwar Singh" },
     // (confirm the client)
     // stills to take: the spinning top (3:25), the painted dolls (5:10), the boy at the toy shop (8:05)
-  },
-  {
-    slug: "lucknow-swachh-bharat",
-    title: "Lucknow: Swachh Bharat Mission",
-    summary:
-      "How Lucknow cleared its mountains of garbage and climbed from 44th in the Swachh Survekshan to among the three cleanest cities in India.",
-    year: 2026,
-    tags: ["Impact film"],
-    client: "Central Govt. of India",
-    duration: "9:39",
-    place: "Lucknow, Uttar Pradesh",
-    // its YouTube link is kept out of the site and this (public) repository till the client releases it
-    image: "/work/lucknow-swachh-bharat.webp",
-    themes: themes(
-      "Urban Sanitation",
-      "Waste Management",
-      "Public Participation",
-      "Infrastructure",
-      "Cultural Heritage",
-    ),
-    body: [
-      "From the Swachh Bharat Mission's series The Stories of Transformation. Lucknow has always been known as a city of etiquette and culture, but the film admits that this identity had started to blur, with a dumping yard grown into a mountain. Then, in 2014, the Swachh Bharat Mission began. We follow Durgawati, a sanitation worker with Lucknow Nagar Nigam for ten years, and Swati Dwivedi, a ward in-charge in Zone 3, as waste is collected from every household, sorted into bottles, plastics, metal, glass and board, compacted at transfer stations and taken to the Shivri plant. Around 18.5 lakh metric tonnes of old waste are processed, a command centre and the 1533 helpline take complaints, and where garbage once stood 25 to 30 metres high there is now a park. The film ends on the city's climb from 44th in the Swachh Survekshan to among the three cleanest cities in the country.",
-    ],
-    story: chapters(
-      "What does it take to turn a city's mountains of garbage back into parks, and who does the work every morning?",
-      "The film follows the people who keep the city clean, from a sanitation worker and a ward in-charge to the engineers at the plants and the officials who run the mission.",
-      "Lucknow's monuments and streets open the film, the years of garbage turn to black and white, and colour returns with the sorting lines, the command centre and aerial views of the new park, with English subtitles over Hindi.",
-    ),
-    quote: {
-      text: "My work looks easy to people, but it is not.",
-      name: "Durgawati",
-      role: "sanitation worker, Lucknow Nagar Nigam",
-    },
-    // (confirm the client: the Swachh Bharat Mission's film, with Lucknow's Nagar Nigam)
-    // stills to take: the sweeper against the sky (2:00), the sorting line (3:50), the park from the air (8:30)
-  },
-  {
-    slug: "vishwakarma-the-creators",
-    title: "Vishwakarma: The Creators",
-    summary:
-      "A 400-year-old craft of Varanasi that its people gave a pink colour, and the artisans the PM Vishwakarma Yojana is helping to carry it on.",
-    year: 2026,
-    tags: ["Impact film"],
-    client: "Central Govt. of India",
-    duration: "13:08",
-    place: "Varanasi, Uttar Pradesh",
-    image: "/work/vishwakarma-the-creators.webp",
-    body: [
-      "Varanasi lit at night, and a craft four hundred years old that the people here gave a pink colour, its drawing designed first. The artisans who learnt it from their ancestors tell of a time they wondered if learning it was a mistake; the PM Vishwakarma Yojana's training and stipend, and a stall at an international trade show, follow.",
-    ],
-    // (written from the film's English subtitles, for when it's released: check the words then, and write its story)
-    // its thumbnail: sunrise over the Ganga (0:57)
   },
   {
     slug: "solar-revolution",

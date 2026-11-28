@@ -13,7 +13,7 @@ import {
   shortName,
 } from "@/components/work/WorkUI";
 import { usePlayer } from "@/lib/player";
-import { clientOf, coverOf, filmOf, filmsOf, kindOf, sortFilms } from "@/lib/work";
+import { clientOf, coverOf, creditOf, filmOf, filmsOf, kindOf, sortFilms } from "@/lib/work";
 import { youtubeId } from "@/lib/youtube";
 import { cn } from "@/lib/utils";
 
@@ -128,17 +128,24 @@ export function CaseStudy({
   );
 }
 
-/* Who it was made for, as YouTube shows the channel: avatar, name, how many films, and "Their films". */
+/*
+  What it's based on, as YouTube shows the channel: avatar, "Based on schemes of" and the client's
+  name (lib/work.ts `creditOf`), how many films, and "Their films".
+*/
 function Owner({ project }: { project: Project }) {
   const client = clientOf(project);
+  const credit = creditOf(project);
   const n = project.client ? filmsOf(project.client).length : PROJECTS.length;
   return (
     <div className="flex min-w-0 items-center gap-3">
       <Avatar client={client} size={40} />
       <div className="min-w-0">
-        <p className="truncate text-[15px] font-medium leading-tight">
-          {project.client ?? SITE.name}
-        </p>
+        {credit.lead && (
+          <p className="text-[12px] leading-tight" style={{ color: MUTED }}>
+            {credit.lead}
+          </p>
+        )}
+        <p className="truncate text-[15px] font-medium leading-tight">{credit.name}</p>
         <p className="mt-0.5 text-[12px]" style={{ color: MUTED }}>
           {n} {n === 1 ? "film" : "films"} with {SITE.name}
         </p>
@@ -330,6 +337,9 @@ function Description({ project }: { project: Project }) {
             <div className="flex items-center gap-3 border-t border-foreground/10 pt-4">
               <Avatar client={client} size={48} />
               <div className="min-w-0">
+                <p className="text-[12px]" style={{ color: MUTED }}>
+                  {creditOf(project).lead}
+                </p>
                 <p className="font-medium" style={{ color: client.color }}>
                   {client.name}
                 </p>

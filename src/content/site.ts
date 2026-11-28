@@ -618,6 +618,10 @@ export const WORK_PAGE = {
     rule        the line under the words: India's tricolour, or SIDHKOFED's
     color       their name's colour
     about       a line about them on a film's page (optional)
+    works       what a film of theirs is based on, as its card and page say
+                ("Based on schemes of …", lib/work.ts `creditOf`): a
+                government's `schemes` (the default), or a trust's or a
+                foundation's `programmes`
 */
 export type WorkClient = {
   name: string;
@@ -628,6 +632,7 @@ export type WorkClient = {
   rule?: "tricolour" | "sidhkofed";
   color: string;
   about?: string;
+  works?: "schemes" | "programmes";
 };
 export const WORK_CLIENTS: WorkClient[] = [
   {
@@ -682,12 +687,14 @@ export const WORK_CLIENTS: WorkClient[] = [
     mark: "/clients/marks/mlinda.webp",
     markIsLogo: true,
     color: "#111111",
+    works: "programmes",
   },
   {
     name: "Better World Foundation",
     mark: "/clients/marks/better-world-foundation.webp",
     markIsLogo: true,
     color: "#13426b",
+    works: "programmes",
   },
 ];
 
