@@ -18,11 +18,12 @@ import { INDIA_BOX, INDIA_SHAPES } from "@/components/work/india-outlines";
   seen is the outline over it, so it's there before any script has run.
 */
 
-/* `rest`: how long INDIA stays (ms); `morph`: one word shapeshifting into the next; `hold`: how long
-   each name then stays. `step`: how far apart the points of a traced ring are (in the outlines'
+/* `first`: how soon INDIA begins to shapeshift once the page has landed (ms), next to at once;
+   `rest`: how long INDIA stays each time it comes round again; `morph`: one word shapeshifting into
+   the next; `hold`: how long each name then stays. `step`: how far apart the points of a traced ring are (in the outlines'
    units: 1000 to the title's font size). `soft`: how soft the outline grows at the middle of a
    morph (px), so the thin slivers between two shapes melt rather than flicker; none at rest. */
-const SHIFT = { rest: 2400, morph: 420, hold: 140, step: 7, soft: 1.1 };
+const SHIFT = { first: 250, rest: 2400, morph: 420, hold: 140, step: 7, soft: 1.1 };
 /* The words' soft dark halo (as the h1's text-shadow on the words under it). */
 const HALO =
   "drop-shadow(0 1px 2px rgba(0,15,45,0.6)) drop-shadow(0 0 18px rgba(0,15,45,0.35)) drop-shadow(0 4px 30px rgba(0,15,45,0.4))";
@@ -308,22 +309,23 @@ export function IndiaTitle() {
       };
       raf = requestAnimationFrame(frame);
     };
-    const resume = () => {
+    const resume = (wait: number = SHIFT.rest) => {
       if (ready && seen && !document.hidden && !timer && !raf)
-        timer = window.setTimeout(step, SHIFT.rest);
+        timer = window.setTimeout(step, wait);
     };
 
-    // trace and pair every word a little at a time, so the page never stalls, then begin
+    // trace and pair every word a little at a time, so the page never stalls: it begins as soon as
+    // the first is ready (`SHIFT.first`), the rest traced meanwhile (or as each is reached)
     let prep = 0;
     const prepare = () => {
       if (gone) return;
       const t = performance.now();
       while (prep < n && performance.now() - t < 6) pair(prep++);
-      if (prep < n) window.setTimeout(prepare, 0);
-      else {
+      if (!ready && prep > 0) {
         ready = true;
-        resume();
+        resume(SHIFT.first);
       }
+      if (prep < n) window.setTimeout(prepare, 0);
     };
     window.setTimeout(prepare, 0);
 

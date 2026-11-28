@@ -1,5 +1,5 @@
 import { PROJECTS, type Project } from "@/content/projects";
-import { WORK_CLIENTS } from "@/content/site";
+import { SITE, WORK_CLIENTS } from "@/content/site";
 import type { Film } from "@/lib/player";
 import { youtubeCover, youtubeCoverFallback, youtubeCoverSet, youtubeId } from "@/lib/youtube";
 
@@ -40,6 +40,21 @@ export function filmOf(p: Project): Film | undefined {
 
 /* The client a film was made for, when they're one of WORK_CLIENTS. */
 export const clientOf = (p: Project) => WORK_CLIENTS.find((c) => c.name === p.client);
+
+/*
+  What a film is credited to, on its card and its page: not the client's name alone, but what the
+  film is based on, "Based on schemes of Central Govt. of India" (a trust's or a foundation's
+  "programmes", site.ts `works`); the studio's own films, the studio.
+*/
+export function creditOf(p: Project): { lead?: string; name: string } {
+  const c = clientOf(p);
+  if (c) return { lead: `Based on ${c.works ?? "schemes"} of`, name: c.name };
+  return { name: p.client ?? SITE.name };
+}
+export const creditLine = (p: Project) => {
+  const c = creditOf(p);
+  return c.lead ? `${c.lead} ${c.name}` : c.name;
+};
 
 /* A client's films. */
 export const filmsOf = (client: string) => PROJECTS.filter((p) => p.client === client);

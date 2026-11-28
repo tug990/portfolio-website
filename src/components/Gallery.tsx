@@ -3,6 +3,7 @@ import { useNavigate, useRouter, useSearch } from "@tanstack/react-router";
 import { LANDING, SITE, WORK_CLIENTS } from "@/content/site";
 import { PROJECTS, getProject } from "@/content/projects";
 import { ProjectSheet } from "@/components/work/ProjectSheet";
+import { creditLine } from "@/lib/work";
 import { setStageTone } from "@/lib/stage";
 import { cn } from "@/lib/utils";
 import { LOGO, LogoDoorCanvas, type LogoDoorHandle } from "@/components/LogoDoor";
@@ -2208,8 +2209,8 @@ function Prompt({
         {film && (
           <div className="min-w-0 max-w-[200px] sm:max-w-[260px]">
             <p className="truncate text-[14px] font-medium leading-tight">{film.title}</p>
-            <p className="tracked mt-1 truncate text-[9px] text-black/55">
-              {[film.client ?? SITE.name, film.year].join(" · ")}
+            <p className="mt-0.5 line-clamp-2 text-[11px] leading-[1.35] text-black/55">
+              {creditLine(film)}
             </p>
           </div>
         )}

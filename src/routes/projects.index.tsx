@@ -77,7 +77,9 @@ function Work() {
             {search.q
               ? `Films about ${search.q}`
               : search.client
-                ? `Films for ${search.client}`
+                ? (WORK_CLIENTS.find((c) => c.name === search.client)?.works === "programmes"
+                    ? "Based on programmes of "
+                    : "Based on schemes of ") + search.client
                 : "Our featured projects"}
           </h2>
           <span aria-hidden className="prism-rule mt-3 block w-24" />
