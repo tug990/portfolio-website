@@ -4,7 +4,7 @@ The map of this repo: what the site is, and which file owns what.
 **Read this before editing anything. Update it in the same change whenever you
 add, move, rename, delete, or change what a file is responsible for.**
 
-Last updated: 2026-11-29
+Last updated: 2026-12-11
 
 ---
 
@@ -88,9 +88,12 @@ npm run dev        # http://localhost:3000
 npm run build      # production build (also what Vercel runs)
 npm run preview    # serve the build
 npm run lint       # eslint (prettier runs through it)
+npm run build:hostinger   # static build for Hostinger: every page pre-rendered into .output/public
 ```
 
-Vercel deploys `main` automatically. `.claude/launch.json` (not committed) has
+Vercel deploys `main` automatically. For Hostinger, `npm run build:hostinger`
+writes the whole site as plain files (each page pre-rendered, plus `404.html`
+and `.htaccess`) to `.output/public`, to upload into Hostinger's `public_html`. `.claude/launch.json` (not committed) has
 `portfolio` (dev, :3000) and `portfolio-prod` (preview, :4173).
 
 ## Working rules for this repo
@@ -99,8 +102,8 @@ Vercel deploys `main` automatically. `.claude/launch.json` (not committed) has
   thing being changed.** Don't touch, reformat or "tidy" anything else.
 - Branch from an up-to-date `main` for each piece of work; never commit to
   `main` directly. Commit, push and open PRs only when asked.
-- `gh` isn't installed: PRs go through the GitHub API with the token from
-  `git credential fill`, piped straight into `curl` (never printed).
+- PRs: `gh` is installed at `~/.local/bin/gh` (signed in as tug990); use
+  that path if `gh` isn't on the shell's PATH.
 - Never commit `.claude/`.
 - Temporary debug hooks (`window.__journey`, etc.) must be removed before
   committing.
@@ -118,12 +121,14 @@ Vercel deploys `main` automatically. `.claude/launch.json` (not committed) has
 | `CLAUDE.md` | Standing instructions for Claude in this repo (points here). |
 | `README.md` | Short human quick-start: stack, run, "make it yours" table. |
 | `package.json` / `package-lock.json` | Dependencies and npm scripts (Node 22). |
-| `vite.config.ts` | Vite: TanStack Start, React, Tailwind, tsconfig paths. |
-| `nitro.config.ts` | Server build, Vercel preset. |
+| `vite.config.ts` | Vite: TanStack Start, React, Tailwind, tsconfig paths. With `STATIC_SITE=1` (the Hostinger build) it pre-renders every page: follows the site's links from `/`, plus the listed pages (each `/about/<perspective>`). Add a page here if nothing links to it. |
+| `nitro.config.ts` | Server build: Vercel preset by default, `NITRO_PRESET` overrides it (the Hostinger build sets it). |
 | `tsconfig.json` | TypeScript; `@/` maps to `src/`. |
 | `eslint.config.js`, `.prettierrc` | Lint and formatting rules. |
 | `components.json` | shadcn/ui config (only `ui/sonner.tsx` is used). |
 | `.gitignore` | Ignores logs, `node_modules`, build output, etc. |
+| `scripts/hostinger/finish.mjs` | Last step of `npm run build:hostinger`: fetches the built server's Not Found page into `404.html` and copies `.htaccess` into `.output/public`. |
+| `scripts/hostinger/.htaccess` | Hostinger (Apache) rules, matching what Vercel did: https and www, old-address redirects, no trailing slash, pages as `folder/index.html`, 404 page, caching. |
 | `scripts/india-outlines.py` | Makes `src/components/work/india-outlines.ts`, the outlines of India's name in each language for the Work page's title: reads `WORK_PAGE.names` from `site.ts`, shapes each word with HarfBuzz as a browser would and draws it from its typeface (Jost for INDIA, Noto Sans for each script, `SCRIPTS`: each script's typeface, weight and height to INDIA's capitals), sized and centred as the title. Run it after changing the names: `pip install uharfbuzz fonttools`, then `python3 scripts/india-outlines.py --fonts <dir>` (the TTFs Google Fonts serves, a folder for each typeface; its opening note says how). |
 
 ### `public/`: static files

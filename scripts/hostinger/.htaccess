@@ -1,0 +1,53 @@
+# Insight Lab on Hostinger: the site as plain files, every page pre-rendered (npm run build:hostinger).
+# These are the rules Vercel applied: https, www, no trailing slash, the old addresses' redirects,
+# a page for addresses that don't exist, and long caching for the built files.
+
+DirectoryIndex index.html
+DirectorySlash Off
+Options -Indexes -MultiViews
+ErrorDocument 404 /404.html
+
+AddType application/manifest+json .webmanifest
+AddType image/webp .webp
+AddType video/mp4 .mp4
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # https, and the www address (the bare domain and http lead there)
+  RewriteCond %{HTTP_HOST} ^insightlab\.media$ [NC]
+  RewriteRule ^ https://www.insightlab.media%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.insightlab\.media$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://www.insightlab.media%{REQUEST_URI} [R=301,L]
+
+  # old addresses: the university's page became education's; a film over the gallery (/?work=<slug>)
+  RewriteRule ^about/university/?$ /about/education [R=301,L]
+  RewriteCond %{QUERY_STRING} (?:^|&)work=([^&]+)
+  RewriteRule ^$ /projects/%1? [R=302,L]
+
+  # no trailing slash (/projects/ -> /projects)
+  RewriteCond %{REQUEST_URI} ^/(.+)/$
+  RewriteRule ^ /%1 [R=301,L]
+
+  # a page is its folder's index.html (/projects -> /projects/index.html)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+)$ $1/index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # the built scripts and styles carry their content in their names: keep them a year
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  # pictures and films: a week
+  <FilesMatch "\.(webp|jpg|jpeg|png|gif|mp4|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  # pages: always check for a newer one
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
